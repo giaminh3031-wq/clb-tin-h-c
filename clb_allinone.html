@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu lạc bộ Tin học</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            text-align: center;
+        }
+
+        nav a {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 5px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        nav a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            background: white;
+            margin: 30px auto;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 1200px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #764ba2;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        ul li, ol li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            line-height: 1.8;
+        }
+
+        ul li::marker {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Image Section */
+        .image-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .image-section img:hover {
+            transform: scale(1.05);
+        }
+
+        .caption {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-section h3 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #f5f7fa;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #c3cfe2;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+        }
+
+        .radio-group input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        button[type="reset"] {
+            background: #95a5a6;
+            color: white;
+        }
+
+        button[type="reset"]:hover {
+            background: #7f8c8d;
+            transform: translateY(-3px);
+        }
+
+        /* Schedule Box */
+        .schedule {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #00acc1;
+            margin: 30px 0;
+        }
+
+        .schedule h3 {
+            color: #00838f;
+            margin-top: 0;
+        }
+
+        .schedule p {
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        /* Back Link */
+        .back-link {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px solid #c3cfe2;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #764ba2;
+            padding-left: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            main {
+                padding: 30px 20px;
+                margin: 20px 10px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.6s ease;
+        }
+
+        /* Page Indicator */
+        .page-indicator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0 0 15px 15px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🖥️ Câu lạc bộ Tin học</h1>
+        <nav>
+            <a href="#trang-chu">🏠 Trang chủ</a>
+            <a href="#hoat-dong">🎯 Hoạt động</a>
+            <a href="#dang-ky">📝 Đăng ký</a>
+        </nav>
+    </header>
+
+    <!-- TRANG CHỦ -->
+    <main id="trang-chu">
+        <div class="page-indicator">📍 TRANG CHỦ</div>
+        
+        <section class="intro">
+            <h2>Chào mừng đến với CLB Tin học!</h2>
+            <p>Câu lạc bộ Tin học là nơi hội tụ những bạn trẻ đam mê công nghệ, lập trình và khoa học máy tính. 
+            Chúng tôi tổ chức các hoạt động học tập, chia sẻ kiến thức và phát triển kỹ năng tin học cho các thành viên.</p>
+            
+            <p>Tại đây, bạn sẽ được:</p>
+            <ul>
+                <li>🚀 Học lập trình từ cơ bản đến nâng cao</li>
+                <li>💻 Tham gia các dự án thực tế</li>
+                <li>👥 Giao lưu với những người cùng đam mê</li>
+                <li>🏆 Tham gia các cuộc thi tin học</li>
+            </ul>
+        </section>
+
+        <section class="image-section">
+            <h3>Hoạt động của CLB</h3>
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop" 
+                 alt="Hoạt động CLB Tin học" 
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'400\'%3E%3Crect fill=\'%23667eea\' width=\'800\' height=\'400\'/%3E%3Ctext fill=\'%23ffffff\' font-family=\'Arial\' font-size=\'24\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\'%3E🖥️ Hoạt động CLB Tin học 💻%3C/text%3E%3C/svg%3E'">
+            <p class="caption">📸 Các thành viên CLB đang học tập và làm việc nhóm</p>
+        </section>
+
+        <div class="cta-section">
+            <h3>🎉 Tham gia cùng chúng tôi!</h3>
+            <p>Hãy đăng ký để trở thành thành viên chính thức của CLB Tin học</p>
+            <a href="#dang-ky" class="button">Đăng ký ngay →</a>
+        </div>
+    </main>
+
+    <!-- TRANG HOẠT ĐỘNG -->
+    <main id="hoat-dong">
+        <div class="page-indicator">📍 HOẠT ĐỘNG</div>
+        
+        <section class="activities">
+            <h2>Các hoạt động của CLB Tin học</h2>
+            
+            <div class="card">
+                <h3>💻 1. Học lập trình</h3>
+                <ul>
+                    <li>Lập trình C/C++ cơ bản và nâng cao</li>
+                    <li>Lập trình Python cho người mới bắt đầu</li>
+                    <li>Lập trình Java và hướng đối tượng</li>
+                    <li>Thuật toán và cấu trúc dữ liệu</li>
+                    <li>Lập trình thi đấu (Competitive Programming)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🎨 2. Thiết kế và phát triển Web</h3>
+                <ul>
+                    <li>HTML, CSS cơ bản</li>
+                    <li>JavaScript và các Framework hiện đại</li>
+                    <li>Thiết kế giao diện người dùng (UI/UX)</li>
+                    <li>Xây dựng website hoàn chỉnh</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🎯 3. Sinh hoạt chuyên đề</h3>
+                <ol>
+                    <li>Workshop về công nghệ mới</li>
+                    <li>Seminar chia sẻ kinh nghiệm</li>
+                    <li>Hackathon và cuộc thi lập trình</li>
+                    <li>Dự án nhóm thực tế</li>
+                    <li>Giao lưu với các CLB khác</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>🌟 4. Các hoạt động khác</h3>
+                <ul>
+                    <li>Tổ chức thi tin học nội bộ</li>
+                    <li>Tham gia Olympic Tin học</li>
+                    <li>Đào tạo kỹ năng mềm cho thành viên</li>
+                    <li>Du lịch và team building định kỳ</li>
+                </ul>
+            </div>
+
+            <div class="schedule">
+                <h3>📅 Lịch sinh hoạt</h3>
+                <p><strong>⏰ Thời gian:</strong> Thứ 7 hàng tuần, 14:00 - 17:00</p>
+                <p><strong>📍 Địa điểm:</strong> Phòng máy tính A101</p>
+            </div>
+
+            <div class="back-link">
+                <a href="#trang-chu">← Quay lại trang chủ</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- TRANG ĐĂNG KÝ -->
+    <main id="dang-ky">
+        <div class="page-indicator">📍 ĐĂNG KÝ</div>
+        
+        <section class="registration">
+            <h2>Đăng ký sinh hoạt CLB Tin học</h2>
+            <p>📝 Vui lòng điền đầy đủ thông tin vào form dưới đây để đăng ký tham gia CLB</p>
+
+            <form>
+                <div class="form-group">
+                    <label for="hoten">👤 Họ và tên:</label>
+                    <input type="text" id="hoten" name="hoten" placeholder="Nguyễn Văn A" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lop">🎓 Lớp:</label>
+                    <input type="text" id="lop" name="lop" placeholder="Ví dụ: 10A1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">📧 Email:</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>⚧ Giới tính:</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" id="nam" name="gioitinh" value="nam" checked>
+                            Nam
+                        </label>
+                        <label>
+                            <input type="radio" id="nu" name="gioitinh" value="nu">
+                            Nữ
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="kynang">💡 Kỹ năng tin học hiện tại:</label>
+                    <select id="kynang" name="kynang">
+                        <option value="moi">Mới bắt đầu</option>
+                        <option value="coban">Cơ bản</option>
+                        <option value="trungbinh">Trung bình</option>
+                        <option value="kha">Khá</option>
+                        <option value="gioi">Giỏi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lydo">✍️ Lý do tham gia CLB:</label>
+                    <textarea id="lydo" name="lydo" rows="5" placeholder="Chia sẻ lý do bạn muốn tham gia CLB Tin học..."></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit">✅ Gửi đăng ký</button>
+                    <button type="reset">🔄 Nhập lại</button>
+                </div>
+            </form>
+
+            <div class="back-link">
+                <a href="#trang-chu">← Quay lại trang chủ</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Câu lạc bộ Tin học. All rights reserved.</p>
+        <p>📧 Email: itclub@school.edu.vn | 📞 Hotline: 0123-456-789</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Đăng ký thành công! Chúng tôi sẽ liên hệ với bạn sớm.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
